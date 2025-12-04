@@ -1,0 +1,578 @@
+.techcard {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.techcard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Цвета для левой границы по статусу */
+.techcard-status-not-started {
+  border-left: 4px solid #ff6b6b;
+}
+
+.techcard-status-in-progress {
+  border-left: 4px solid #4ecdc4;
+}
+
+.techcard-status-completed {
+  border-left: 4px solid #45b7d1;
+}
+
+/* Добавьте эти стили в существующий файл */
+
+/* Подсказка о клике */
+.techcard-click-hint {
+  font-size: 0.75rem;
+  color: #999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+}
+
+.techcard:hover .techcard-click-hint {
+  opacity: 0.7;
+}
+
+.dark-theme .techcard-click-hint {
+  color: #aaa;
+}
+
+/* Иконка статуса */
+.techcard-status-label::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}/* ===== Technology Card ===== */
+.techcard {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+}
+
+.techcard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e74c3c, #f39c12, #2ecc71);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.techcard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.techcard:hover::before {
+  opacity: 1;
+}
+
+/* Статусы карточек */
+.techcard-status-not-started {
+  border-left: 6px solid #e74c3c;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+}
+
+.techcard-status-in-progress {
+  border-left: 6px solid #f39c12;
+  background: linear-gradient(135deg, #fff9e6 0%, #fff4cc 100%);
+}
+
+.techcard-status-completed {
+  border-left: 6px solid #2ecc71;
+  background: linear-gradient(135deg, #f0fff4 0%, #e6ffe6 100%);
+}
+
+/* Заголовок */
+.techcard-title {
+  margin: 0 0 1rem 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1.3;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.techcard-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #4a6cf7, #6a11cb);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.techcard:hover .techcard-title::after {
+  width: 80px;
+}
+
+/* Описание */
+.techcard-description {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+  font-size: 0.95rem;
+}
+
+/* Футер с статусом */
+.techcard-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.techcard-status-label {
+  padding: 0.5rem 1.25rem;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.techcard-status-not-started .techcard-status-label {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+}
+
+.techcard-status-in-progress .techcard-status-label {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+  color: white;
+}
+
+.techcard-status-completed .techcard-status-label {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+}
+
+/* Эффект щелчка/нажатия */
+.techcard:active {
+  transform: translateY(-4px) scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* Иконка клика */
+.techcard::after {
+  content: '👆';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+}
+
+.techcard:hover::after {
+  opacity: 0.5;
+  transform: scale(1);
+}
+
+/* ===== Technology Notes ===== */
+.technology-notes {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed rgba(74, 108, 247, 0.2);
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.notes-header h4 {
+  margin: 0;
+  color: #4a6cf7;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.notes-header h4::before {
+  content: '📝';
+}
+
+.notes-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #4a6cf7;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.notes-toggle-btn:hover {
+  background: rgba(74, 108, 247, 0.1);
+}
+
+.notes-content {
+  position: relative;
+}
+
+.notes-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.notes-textarea:focus {
+  outline: none;
+  border-color: #4a6cf7;
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+}
+
+.notes-textarea::placeholder {
+  color: #aaa;
+}
+
+.notes-display {
+  background: rgba(74, 108, 247, 0.05);
+  border: 1px solid rgba(74, 108, 247, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem;
+  min-height: 40px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #555;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.notes-display.empty {
+  color: #999;
+  font-style: italic;
+}
+
+.notes-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.notes-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.notes-btn-save {
+  background: linear-gradient(135deg, #4a6cf7 0%, #3a5ce5 100%);
+  color: white;
+}
+
+.notes-btn-save:hover {
+  background: linear-gradient(135deg, #3a5ce5 0%, #2a4cd5 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(58, 92, 229, 0.2);
+}
+
+.notes-btn-cancel {
+  background: #f8f9fa;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.notes-btn-cancel:hover {
+  background: #e9ecef;
+}
+
+/* Счетчик символов */
+.notes-char-counter {
+  text-align: right;
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 0.25rem;
+  margin-right: 0.5rem;
+}
+
+.notes-char-counter.warning {
+  color: #f39c12;
+  font-weight: 500;
+}
+
+.notes-char-counter.error {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+/* ===== Темная тема ===== */
+.dark-theme .techcard {
+  background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  color: #e0e0e0;
+}
+
+.dark-theme .techcard-title {
+  color: #ffffff;
+}
+
+.dark-theme .techcard-description {
+  color: #b0b0b0;
+}
+
+.dark-theme .techcard-footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark-theme .techcard-status-not-started {
+  background: linear-gradient(135deg, #442a2a 0%, #553333 100%);
+  border-left-color: #ff6b6b;
+}
+
+.dark-theme .techcard-status-in-progress {
+  background: linear-gradient(135deg, #443a2a 0%, #554433 100%);
+  border-left-color: #ffd93d;
+}
+
+.dark-theme .techcard-status-completed {
+  background: linear-gradient(135deg, #2a443a 0%, #335544 100%);
+  border-left-color: #51cf66;
+}
+
+.dark-theme .techcard-status-not-started .techcard-status-label {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+}
+
+.dark-theme .techcard-status-in-progress .techcard-status-label {
+  background: linear-gradient(135deg, #ffd93d 0%, #ffc107 100%);
+}
+
+.dark-theme .techcard-status-completed .techcard-status-label {
+  background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+}
+
+.dark-theme .technology-notes {
+  border-top-color: rgba(100, 223, 223, 0.2);
+}
+
+.dark-theme .notes-header h4 {
+  color: #64dfdf;
+}
+
+.dark-theme .notes-toggle-btn {
+  color: #64dfdf;
+}
+
+.dark-theme .notes-toggle-btn:hover {
+  background: rgba(100, 223, 223, 0.1);
+}
+
+.dark-theme .notes-textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #444;
+  color: #e0e0e0;
+}
+
+.dark-theme .notes-textarea:focus {
+  border-color: #64dfdf;
+  box-shadow: 0 0 0 3px rgba(100, 223, 223, 0.1);
+}
+
+.dark-theme .notes-display {
+  background: rgba(100, 223, 223, 0.05);
+  border-color: rgba(100, 223, 223, 0.2);
+  color: #b0b0b0;
+}
+
+.dark-theme .notes-display.empty {
+  color: #777;
+}
+
+.dark-theme .notes-btn-save {
+  background: linear-gradient(135deg, #64dfdf 0%, #5390d9 100%);
+  color: #1a1a1a;
+}
+
+.dark-theme .notes-btn-save:hover {
+  background: linear-gradient(135deg, #5390d9 0%, #4a7bc0 100%);
+}
+
+.dark-theme .notes-btn-cancel {
+  background: #3d3d3d;
+  color: #b0b0b0;
+  border-color: #555;
+}
+
+.dark-theme .notes-btn-cancel:hover {
+  background: #4d4d4d;
+}
+
+/* ===== Анимации ===== */
+@keyframes cardPulse {
+  0% {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(74, 108, 247, 0.2);
+  }
+  100% {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.techcard.pulse {
+  animation: cardPulse 2s infinite;
+}
+
+@keyframes slideInNotes {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.technology-notes {
+  animation: slideInNotes 0.3s ease-out;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+  .techcard {
+    padding: 1.25rem;
+    min-height: 180px;
+  }
+  
+  .techcard-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .techcard-description {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .techcard-status-label {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+  
+  .technology-notes {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .techcard {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+  
+  .techcard-title {
+    font-size: 1.1rem;
+  }
+  
+  .techcard:hover {
+    transform: translateY(-4px);
+  }
+  
+  .notes-actions {
+    flex-direction: column;
+  }
+  
+  .notes-btn {
+    width: 100%;
+  }
+}
+
+/* ===== Progress Indicator ===== */
+.techcard-progress {
+  height: 4px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 2px;
+  margin-top: 1rem;
+  overflow: hidden;
+}
+
+.techcard-progress-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.techcard-status-not-started .techcard-progress-bar {
+  background: linear-gradient(90deg, #e74c3c, #ff7979);
+  width: 0%;
+}
+
+.techcard-status-in-progress .techcard-progress-bar {
+  background: linear-gradient(90deg, #f39c12, #ffbe76);
+  width: 50%;
+}
+
+.techcard-status-completed .techcard-progress-bar {
+  background: linear-gradient(90deg, #2ecc71, #7bed9f);
+  width: 100%;
+}
+
+.techcard-status-not-started .techcard-status-label::before {
+  background: radial-gradient(circle, #fff 30%, #e74c3c 70%);
+}
+
+.techcard-status-in-progress .techcard-status-label::before {
+  background: radial-gradient(circle, #fff 30%, #f39c12 70%);
+}
+
+.techcard-status-completed .techcard-status-label::before {
+  background: radial-gradient(circle, #fff 30%, #2ecc71 70%);
+}
